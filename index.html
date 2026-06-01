@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="hdza's tracker - a Fortnite-API.com powered tracker for shop, stats, cosmetics, news, map, playlists, banners, AES keys, and creator codes.">
+    <title>hdza's tracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <nav class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="#overview" aria-label="hdza's tracker home">
+          <span class="brand-mark">H</span>
+          <span>hdza's tracker</span>
+        </a>
+        <div class="nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#stats">Stats</a>
+          <a href="#explorer">API Explorer</a>
+        </div>
+      </nav>
+
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <p class="eyebrow">Powered by Fortnite-API.com</p>
+          <h1>hdza's tracker</h1>
+          <p class="hero-text">Live Fortnite shop, player stats, cosmetics, news, map data, playlists, banners, AES keys, and creator-code lookup in one GitHub Pages-ready site.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#stats">Track a player</a>
+            <a class="button ghost" href="#explorer">Open API explorer</a>
+          </div>
+        </div>
+        <aside class="status-panel" aria-live="polite">
+          <div>
+            <span class="status-dot"></span>
+            <span id="apiStatus">Ready</span>
+          </div>
+          <p id="lastUpdated">No requests yet</p>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="quick-grid" aria-label="Live Fortnite summary">
+        <article>
+          <span class="metric" id="shopCount">--</span>
+          <span>Shop entries</span>
+        </article>
+        <article>
+          <span class="metric" id="cosmeticsCount">--</span>
+          <span>Known BR cosmetics</span>
+        </article>
+        <article>
+          <span class="metric" id="playlistCount">--</span>
+          <span>Playlists</span>
+        </article>
+        <article>
+          <span class="metric" id="poiCount">--</span>
+          <span>Map POIs</span>
+        </article>
+      </section>
+
+      <section class="dashboard-band" aria-label="Featured live data">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Live Feed</p>
+            <h2>Current Fortnite Data</h2>
+          </div>
+          <button class="icon-button" id="refreshFeatured" type="button" title="Refresh live feed" aria-label="Refresh live feed">↻</button>
+        </div>
+
+        <div class="feature-layout">
+          <section class="feature-panel shop-panel">
+            <div class="panel-title">
+              <h3>Item Shop</h3>
+              <span id="shopDate">Loading</span>
+            </div>
+            <div class="item-strip" id="shopItems" aria-live="polite"></div>
+          </section>
+
+          <section class="feature-panel news-panel">
+            <div class="panel-title">
+              <h3>News</h3>
+              <span>Battle Royale</span>
+            </div>
+            <div id="newsItems" class="news-list" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <div class="feature-layout bottom">
+          <section class="feature-panel map-panel">
+            <div class="panel-title">
+              <h3>Map</h3>
+              <span id="mapMeta">Loading</span>
+            </div>
+            <div class="map-wrap">
+              <img id="mapImage" alt="Current Fortnite map" loading="lazy">
+              <div id="poiPreview" class="poi-preview"></div>
+            </div>
+          </section>
+
+          <section class="feature-panel aes-panel">
+            <div class="panel-title">
+              <h3>AES Key</h3>
+              <span>Current</span>
+            </div>
+            <code id="aesKey">Loading</code>
+            <p id="aesBuild">Waiting for API response</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="stats-section" id="stats" aria-labelledby="statsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Player Lookup</p>
+            <h2 id="statsTitle">Battle Royale Stats</h2>
+          </div>
+        </div>
+
+        <form class="control-surface" id="statsForm">
+          <label>
+            API key
+            <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your Fortnite-API key">
+          </label>
+          <label>
+            Player name
+            <input id="playerName" type="text" autocomplete="off" placeholder="Epic account name" required>
+          </label>
+          <label>
+            Account type
+            <select id="accountType">
+              <option value="epic">Epic</option>
+              <option value="psn">PSN</option>
+              <option value="xbl">Xbox Live</option>
+            </select>
+          </label>
+          <label>
+            Time window
+            <select id="timeWindow">
+              <option value="lifetime">Lifetime</option>
+              <option value="season">Season</option>
+            </select>
+          </label>
+          <button class="button primary" type="submit">Fetch stats</button>
+        </form>
+        <p class="key-note">GitHub Pages cannot hide browser-side API keys. This site stores the key only in your browser's local storage and sends it directly to Fortnite-API for stats requests.</p>
+        <div id="statsResult" class="stats-result" aria-live="polite"></div>
+      </section>
+
+      <section class="explorer-section" id="explorer" aria-labelledby="explorerTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">All Endpoint Groups</p>
+            <h2 id="explorerTitle">Fortnite-API Explorer</h2>
+          </div>
+          <label class="language-control">
+            Language
+            <select id="language">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="ja">Japanese</option>
+              <option value="pt-BR">Portuguese</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="endpoint-layout">
+          <aside class="endpoint-list" id="endpointList" aria-label="Endpoint list"></aside>
+          <section class="endpoint-detail" aria-live="polite">
+            <div class="endpoint-head">
+              <div>
+                <p class="eyebrow" id="endpointGroup">Endpoint</p>
+                <h3 id="endpointName">Select an endpoint</h3>
+              </div>
+              <a id="endpointUrl" href="https://fortnite-api.com/" target="_blank" rel="noreferrer">Docs</a>
+            </div>
+            <form class="endpoint-form" id="endpointForm"></form>
+            <div class="endpoint-actions">
+              <button class="button primary" id="runEndpoint" type="button">Run endpoint</button>
+              <button class="button ghost" id="copyEndpoint" type="button">Copy URL</button>
+            </div>
+            <div id="endpointOutput" class="endpoint-output"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>hdza's tracker</span>
+      <span>Unofficial Fortnite project. Fortnite is a trademark of Epic Games, Inc.</span>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
